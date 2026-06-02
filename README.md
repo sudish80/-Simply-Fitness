@@ -1,16 +1,39 @@
-# React + Vite
+# Simply Fitness - Gym Exercise Guide
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based fitness app with step-by-step exercise guides, equipment tutorials, and form tips. Built with Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **29 Exercise Guides** — Step-by-step instructions with images from free-exercise-db
+- **Step Carousel** — Navigate through 5 steps per exercise with animated transitions
+- **Image Zoom** — Click any exercise image for full-screen zoom view
+- **Equipment Guide** — 7 equipment items with how-to-operate steps, tips, and mistakes
+- **Do's & Don'ts** — Blue-flagged tips and red-flagged mistakes for safe training
+- **Common Mistakes** — Side-by-side correct vs incorrect form comparisons
+- **Programs, Blog, Nutrition** — Static pages with fitness content
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 8
+- React Router DOM 7
+- CSS animations (fade transitions)
 
-## Expanding the ESLint configuration
+## Image Sources
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **free-exercise-db** (GitHub): Phase images (0.jpg, 1.jpg) for each exercise
+- **Simply Fitness CDN**: Main exercise reference images
+- **Public/refs/**: Local reference images for step 1 of exercises 1-12
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
