@@ -1,45 +1,35 @@
 # Simply Fitness — Gym Exercise Guide
 
-A dark-themed React fitness application providing step-by-step exercise guides, equipment operation tutorials, form corrections, and fitness content. Built from content originally on simplyfitness.com.
+![Simply Fitness Banner](simply-fitness-banner.svg)
 
-## Live Demo
+A dark-themed React fitness application providing step-by-step exercise guides, equipment operation tutorials, form corrections, and fitness content.
 
-Open `http://localhost:5173` after running `npm run dev`.
+![Hero](src/assets/hero.png)
 
 ---
 
 ## Features
 
-### Exercise Library (29 Exercises)
-- Covers: Chest, Back, Shoulders, Biceps, Triceps, Abs, Legs, Calves
-- Each exercise has **5 detailed steps** with titles and instructions
-- **Step carousel** with Prev/Next buttons and clickable dot navigation
-- **3 images per exercise** — reference photo, setup phase (0.jpg), execution phase (1.jpg)
-- Image changes per step as you navigate
+| Feature | Details |
+|---------|---------|
+| **Exercise Library** | 29 exercises across 8 muscle groups — 5-step carousel, 3 images each |
+| **Equipment Guide** | 7 equipment types — barbell, dumbbells, bench, pull-up bar, cable machine, leg press, EZ bar |
+| **Do's & Don'ts** | 10 blue-flagged Do's and 10 red-flagged Don'ts with form explanations |
+| **Common Mistakes** | 6 exercises with side-by-side correct vs incorrect form comparisons |
+| **Training Programs** | Muscle & Power, Glutes & Legs, Lean & Mean |
+| **Blog** | 8 articles on muscle gain, strength, sleep, testosterone, nutrition, supplements |
+| **Nutrition** | 6 pre/post-workout nutrition tips |
+| **Image Zoom** | Full-screen overlay on any exercise or equipment image |
 
-### Equipment Guide (7 Equipment Types)
-- Barbell, Dumbbells, Bench, Pull-Up Bar, Cable Machine, Leg Press, EZ Bar
-- Each has: **description**, **5-step how-to-operate**, **tips** (green), **mistakes** (red)
-- Equipment images are clickable for zoom
+## Reference Images
 
-### Do's & Don'ts
-- 10 blue-flagged **Do's** (proper warmup, form, progressive overload, hydration, etc.)
-- 10 red-flagged **Don'ts** (skipping warmup, rounding back, ego lifting, etc.)
+![Before](public/refs/12a.jpg) | ![After](public/refs/12b.jpg) | ![Form](public/refs/11.png)
+:---:|:---:|:---:
+Before | After | Form Comparison
 
-### Common Mistakes
-- 6 exercises with side-by-side: **Don't** (what people do wrong) vs **Do** (correct form)
-- Each has a detail explanation and exercise image
-
-### Programs, Blog, Nutrition
-- **Programs**: 3 training programs (Muscle & Power, Glutes & Legs, Lean & Mean)
-- **Blog**: 8 articles on muscle gain, strength, sleep, testosterone, nutrition, supplements
-- **Nutrition**: 6 pre/post-workout nutrition tips
-
-### Image Zoom
-- Click any exercise or equipment image to view in full-screen overlay
-- Close by clicking the X or outside the image
-
----
+![Exercise 1](public/refs/9.png) | ![Exercise 2](public/refs/10.png) | ![Exercise 3](public/refs/8.png)
+:---:|:---:|:---:
+Exercise Reference | Exercise Reference | Exercise Reference
 
 ## Tech Stack
 
@@ -49,62 +39,22 @@ Open `http://localhost:5173` after running `npm run dev`.
 | Vite | 8.0.16 |
 | React Router DOM | 7.16.0 |
 | Node.js | 24.15.0 |
-| npm | 11.11.0 |
 
 ## Project Structure
 
 ```
-gym-fitness-app/
-├── public/
-│   ├── refs/              # Local reference images (1.jfif — 12b.jpg)
-│   ├── favicon.svg
-│   └── icons.svg
-├── src/
-│   ├── components/
-│   │   ├── Header.jsx     # Navigation bar
-│   │   ├── Footer.jsx     # Site footer
-│   │   ├── StepImage.jsx  # Image wrapper (legacy)
-│   │   └── StepIllustration.jsx  # SVG figures (experimental, unused)
-│   ├── data/
-│   │   ├── exercises.js   # MUSCLES, EQUIPMENT, EXERCISES (29 items)
-│   │   ├── content.js     # DOS, DONTS, COMMON_MISTAKES, PROGRAMS, BLOG_POSTS, NUTRITION_TIPS
-│   │   ├── stepImages.js  # free-exercise-db URL mapping + ref image loader
-│   │   └── annotations.js # Form cue markers (unused)
-│   ├── pages/
-│   │   ├── HomePage.jsx           # Hero, muscle groups, featured exercises
-│   │   ├── ExerciseGuidesPage.jsx # Browse by muscle group
-│   │   ├── ExerciseDetailPage.jsx # Step carousel + images
-│   │   ├── DosDontsPage.jsx       # Do's & Don'ts grid
-│   │   ├── CommonMistakesPage.jsx # Before/after comparisons
-│   │   ├── ProgramsPage.jsx       # Training programs
-│   │   ├── BlogPage.jsx           # Articles
-│   │   ├── NutritionPage.jsx      # Nutrition tips
-│   │   └── EquipmentPage.jsx      # Equipment operation guides
-│   ├── App.jsx            # Router setup
-│   ├── App.css            # All styles (dark theme, animations)
-│   ├── main.jsx           # Entry point
-│   └── index.css          # Base reset
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
+src/
+├── components/     # Header, Footer, StepImage
+├── data/           # exercises.js, content.js, stepImages.js
+├── pages/          # HomePage, ExerciseGuides, ExerciseDetail, DosDonts, etc.
+├── App.jsx         # Router setup
+├── App.css         # All styles (dark theme, animations)
+└── main.jsx        # Entry point
+public/
+├── refs/           # Reference images (1-12)
+├── favicon.svg
+└── icons.svg
 ```
-
-## Image Sources
-
-| Source | URL Pattern | Used For |
-|--------|-------------|----------|
-| free-exercise-db | `raw.githubusercontent.com/yuhonas/free-exercise-db` | Step images (0.jpg, 1.jpg) for exercises with DB matches |
-| Simply Fitness CDN | `cdn.shopify.com/s/files/1/0269/5551/3900` | Main reference images + muscle SVGs |
-| Local refs | `/refs/{n}.{ext}` | Desktop reference images for exercises 1-12 |
-
-## Exercise Image Order
-
-Each exercise shows images in this order as you step through:
-1. **Step 1**: Local reference image (from `public/refs/`)
-2. **Step 2**: free-exercise-db `0.jpg` (setup phase)
-3. **Steps 3-5**: free-exercise-db `1.jpg` (execution phase)
-4. **Bottom**: Simply Fitness CDN reference photo
 
 ## Color Scheme
 
@@ -116,22 +66,25 @@ Each exercise shows images in this order as you step through:
 ## Getting Started
 
 ```bash
-# Install dependencies
+git clone https://github.com/sudish80/-Simply-Fitness.git
+cd simply-fitness
 npm install
-
-# Start development server
 npm run dev
+```
 
-# Build for production
+Open `http://localhost:5173`.
+
+### Build
+
+```bash
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## Notes
+## Image Sources
 
-- The app uses client-side routing with React Router DOM
-- All exercise data is static (no backend required)
-- free-exercise-db provides 800+ exercises; this app uses a curated subset of 29
-- Exercises without free-exercise-db matches show only the Simply Fitness reference image
+| Source | Used For |
+|--------|----------|
+| free-exercise-db (GitHub) | Step images (0.jpg, 1.jpg) |
+| Simply Fitness CDN | Main reference images + muscle SVGs |
+| Local `/refs/` | Desktop reference images for exercises 1--12 |
